@@ -21,27 +21,62 @@ Next.js App Router와 React로 제작한 한국어 IT 컨설팅 홈페이지 시
 - Optimistic VF는 설치된 경우 사용하며, 파일이 제공되지 않아 문서의 대체 폰트인 로컬 Montserrat와 한국어 Pretendard를 사용
 - Phosphor Icons 사용
 
-## 실행
+## 소스 기준 및 협업
 
-### Sites 배포
+- 초기 개발 기준: [v1.0.0-initial](https://github.com/freewing0326/bluefd_page/tree/baseline/v1.0.0-initial), Commit `baae922bb6c9c89b377ee01640ac8f6081fd1608`. 운영 출시 승인을 의미하지 않는다.
+- `main`은 승인된 변경만 반영하는 목표 운영 브랜치이다. 직접 Push하지 않는다.
+- [CONTRIBUTING.md](CONTRIBUTING.md): 팀원 작업, 리뷰, 배포 및 복구 절차.
+- [AGENTS.md](AGENTS.md): 기존 디자인과 기능 및 AI 작업 기준.
+- [CHANGELOG.md](CHANGELOG.md): 변경 및 릴리스 이력.
+- [자료 분리 계획](docs/REFERENCE-MATERIALS.md): 참고 원본 보존 및 별도 보관 절차.
 
-현재 배포 주소: https://bluefield-it-consulting.blue-field-8913.chatgpt.site
+## 디렉터리 및 변경 대상
 
-본인 계정으로만 접근할 수 있는 비공개 배포입니다. 식별 정보는 `.openai/hosting.json`, 배포 결과와 실제 소스 체크아웃 경로는 `.openai/deployment.json`에 기록되어 있습니다.
+| 경로 | 역할 |
+| --- | --- |
+| app/ | 페이지, 공통 레이아웃, 전역 CSS |
+| components/ | 메뉴, FAQ, 문의 초안, 홈 인터랙션 |
+| lib/content.ts, lib/faq.ts | 홈페이지 콘텐츠와 FAQ |
+| public/ | 실제 서비스 리소스와 라이선스 |
+| scripts/ | 검증 스크립트 |
+| docs/ | 협업 및 운영 문서 |
+| package.json, package-lock.json, next.config.ts, tsconfig.json | 실행 및 빌드 설정 |
+| assets/, ref1/, ref_Data/, ref_DESIGNmd/, reference-assets/, .ppt-build/, .openai/, 임시/ | 원본, 참고 자료 또는 배포 메타데이터; 분리 계획 참조 |
 
-배포용 소스는 Next.js 정적 내보내기와 이미지 정적 경로를 사용합니다. `scripts/build-export.cjs`는 Windows에서 생성되는 사전 로딩 파일 경로를 보정합니다. 디자인·본문·컴포넌트와 원본 에셋은 기존 사이트를 그대로 유지합니다. 향후 배포에는 같은 Sites 프로젝트 ID와 이 빌드 처리를 재사용합니다.
+## 로컬 실행
 
-### 로컬 실행
+Node.js 22 이상 및 npm을 사용한다. 잠금 파일을 기준으로 설치한다.
 
-Node.js 22 이상에서 `npm ci`, `npm run dev`를 사용합니다. `npm run build`, `npm start`는 프로덕션 빌드 및 서버 실행 명령입니다. `npm run check`는 TypeScript 검사입니다.
+```bash
+npm ci
+npm run dev
+```
 
-이 환경에는 `.tools/node-v22.23.5-win-x64`에 프로젝트 전용 런타임을 준비했습니다. `start-local.ps1`은 해당 런타임 또는 시스템 Node.js를 사용해 개발 서버를 실행합니다.
+브라우저에서 http://localhost:3000 접속. Windows에서는 `start-local.ps1`을 사용할 수 있으며, 로컬 전용 런타임이 없으면 시스템 Node.js를 사용한다.
+
+```bash
+npm run check
+npm run build
+npm start
+```
+
+위 명령은 TypeScript 검사, 프로덕션 빌드 및 서버 실행이다. 개발 서버와 운영 테스트 서버를 같은 포트에서 동시에 실행하지 않는다. package.json에 latest 범위가 있으므로 의존성 변경은 별도 PR에서 검토하며 package-lock.json을 함께 관리한다.
 
 ## 검증
 
-`scripts/verify-revision.mjs`는 실제 Chromium으로 1920, 1280, 768, 390, 360px를 점검합니다. 필터·모바일 메뉴·문의 초안 작성·상세 경로와 가로 넘침을 확인합니다.
+- Chromium 설치: `npx playwright install chromium`.
+- `npm run test:browser`는 실행 중인 서버(기본 http://localhost:3000, TEST_URL로 변경 가능) 및 과거 기준 파일 `test-results/meta-before/baseline.json`을 요구한다. 해당 파일은 현재 Git에 없으며, 검증된 원본 기준 파일을 확보하기 전에는 전체 회귀 테스트 완료로 보고하지 않는다. 현재 화면으로 과거 기준을 임의 대체하지 않는다.
+- `scripts/verify-revision.mjs`, `scripts/verify-faq.cjs` 등은 별도 검증 도구이다. 실행 전 현재 화면 및 경로와 기대값의 정합성을 확인한다.
+- 1920, 1280, 768, 390, 360px 화면에서 메뉴, 링크, 프로젝트 필터, FAQ, 문의 초안 및 다운로드, 가로 넘침을 확인한다. 문의 테스트는 가상 데이터로 한다.
+- 테스트 결과는 test-results/에 보관하고 공개 Git에는 올리지 않는다. PR에 실행 명령, 결과, 미실행 사유를 기록한다.
 
-`test-results/`에는 변경 전후 화면 PNG와 `report.json`이 저장됩니다. 테스트용 문의 데이터는 가상 데이터입니다.
+## 배포 상태 및 유의사항
+
+기존 README에는 비공개 ChatGPT Sites 배포 이력이 기록되어 있었다. 실제 접속 가능 여부와 현재 배포 상태는 미검증이다. 기존 배포 메타데이터는 .openai/에 보존하며 외부 공유 전에 공개 범위를 확인한다.
+
+현재 next.config.ts에는 정적 내보내기 설정(output: export)이 없고, 과거 README가 언급한 scripts/build-export.cjs도 기준 소스에 없다. 따라서 정적 배포가 준비되었다고 판단하지 않는다. 기존 Sites 주소 및 배포 이력은 초기 Commit의 README에서 확인할 수 있다.
+
+Netlify 연계는 향후 목표이며 연결 및 배포 성공은 확인하지 않았다. 실제 호스팅 방식, 빌드 설정, 운영 브랜치, Preview 및 복구 절차를 별도 PR과 관리자 승인으로 확정한다. 인증 정보는 Git에 저장하지 않는다. 현재 문의 폼은 실제 접수 기능이 없고 검색 노출도 제한되어 있어 공식 공개 전 별도 확인이 필요하다.
 
 ## 에셋 출처
 

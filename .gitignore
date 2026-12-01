@@ -7,3 +7,25 @@ site-packages/
 *.tsbuildinfo
 .env*
 !.env.example
+
+# Local build and test artifacts
+/out/
+/dist/
+/coverage/
+/playwright-report/
+/playwright/.cache/
+*.log
+.DS_Store
+Thumbs.db
+
+# Reference and generated materials: new untracked files only.
+# Existing tracked originals remain intact; see docs/REFERENCE-MATERIALS.md.
+/.openai/backups/
+/.openai/*.tar.gz
+/.openai/*.zip
+/.ppt-build/
+/ref1/
+/ref_Data/
+/ref_DESIGNmd/
+/reference-assets/
+/임시/
