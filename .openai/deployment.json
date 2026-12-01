@@ -1,0 +1,14 @@
+{
+  "project_id": "appgprj_6afbf2b52448819185e16c1c7129020a",
+  "version_id": "appgprj_6afbf2b52448819185e16c1c7129020a~appgver_df1ec4afafd48191848f784c0debda93",
+  "version_number": 5,
+  "deployment_id": "appgdep_6afeab54f6508191bbc90439e0b479f7",
+  "commit_sha": "180addb07807d8ebabf845184cdfe3d0e876d095",
+  "url": "https://www.bluefd.kr",
+  "platform_url": "https://bluefield-it-consulting.blue-field-8913.chatgpt.site",
+  "access": "public",
+  "source_checkout": "C:\\Users\\Public\\Documents\\ESTsoft\\CreatorTemp\\bluefield-deploy\\.sites-checkout",
+  "archive": "D:\\01.업무\\AI생성물\\Homepage\\.openai\\bluefield-registration-deploy-20261119.tar.gz",
+  "status": "succeeded",
+  "updated_at": "2026-11-19T07:55:16.869922+00:00"
+}

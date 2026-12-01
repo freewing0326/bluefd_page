@@ -1,0 +1,56 @@
+[
+  {
+    "name": "중소기업중앙회",
+    "src": "/images/clients/kbiz.svg",
+    "source": "https://www.kbiz.or.kr/rivision/kor/pc/img/common/header_logo.svg",
+    "bytes": 12249
+  },
+  {
+    "name": "창업진흥원",
+    "src": "/images/clients/kised.png",
+    "source": "https://www.kised.or.kr/main/img/common/logo_on.png",
+    "bytes": 3880
+  },
+  {
+    "name": "국립공원공단",
+    "src": "/images/clients/knps.png",
+    "source": "https://www.knps.or.kr/portal/images/main2017/h_logo.png",
+    "bytes": 4435
+  },
+  {
+    "name": "국립해양생물자원관",
+    "src": "/images/clients/mabik.png",
+    "source": "https://www.mabik.re.kr/template/assets/images/logo.png",
+    "bytes": 5767
+  },
+  {
+    "name": "개인정보보호위원회",
+    "src": "/images/clients/pipc.svg",
+    "source": "https://pipc.go.kr/np/resources/images/common/logo.svg",
+    "bytes": 7042
+  },
+  {
+    "name": "전국택시공제조합",
+    "src": "/images/clients/kotma.gif",
+    "source": "https://www.kotma.co.kr/home/taxi/user2/img/main/logo.gif",
+    "bytes": 2614
+  },
+  {
+    "name": "한국문화예술교육진흥원",
+    "src": "/images/clients/arte.png",
+    "source": "https://arte.or.kr/2024_new/images/common/logo.png",
+    "bytes": 8506
+  },
+  {
+    "name": "한국산업인력공단",
+    "src": "/images/clients/hrdk.svg",
+    "source": "https://www.hrdkorea.or.kr/design5/images/logo.svg",
+    "bytes": 17045
+  },
+  {
+    "name": "대한장애인체육회",
+    "src": "/images/clients/kpc.svg",
+    "source": "https://www.koreanpc.kr/assets/logo_KPC.5bda650d.svg",
+    "bytes": 27538
+  }
+]

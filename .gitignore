@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.tools/
+test-results/
+sites/
+site-packages/
+*.tsbuildinfo
+.env*
+!.env.example
